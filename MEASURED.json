@@ -1,0 +1,140 @@
+{
+  "application": "Extension work on the koppa core: \u03ba as an origin-indexed typed datum (E1), the retention theorem schema (E2), and the in-span/out-of-span identifiability boundary (E12).",
+  "baseline": "The pinned verified core (koppa-math/kappa_core + lean/KappaCore.lean) that the extensions build on; and the collapsed/value-only or min-norm baselines the extension theorems contrast against.",
+  "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed \u03ba, injective by origin+value, dispatch by origin) are built and verified; E1 is the start of the full \u03ba algebra (order field and discrete\u2194continuous anchor law are next).",
+  "demo_path": "python3 verify/verify_all.py  (exit 0, deterministic, writes MEASURED.json). Lean: lean lean/E2_RetentionSchema.lean, lean/E12_InSpan.lean, lean/E1_KappaOrigin.lean (exit 0, no sorry/axiom).",
+  "end_user": "A koppa extension developer / researcher building on the verified core, adding origin-indexed \u03ba, retention schemas, and identifiability theorems.",
+  "falsifier": "Any check above failing, a Lean file exiting nonzero or containing sorry/axiom, or a non-byte-identical re-run, falsifies the corresponding piece. E1 in particular is a scaffold: the order field and discrete\u2194continuous law are not yet claimed.",
+  "measured": {
+    "E1": {
+      "different_origin_same_value_distinguishable": true,
+      "independent_indeterminate": true,
+      "injective_by_origin_value": true,
+      "intrinsic_indeterminate": true,
+      "next": "order field + discrete\u2194continuous anchor law (not yet built)",
+      "nonzero_retains": true,
+      "shared_cancels": true
+    },
+    "E12": {
+      "in_span_actor": [
+        1,
+        0
+      ],
+      "in_span_invisible": true,
+      "in_span_residual": [
+        0,
+        0.0
+      ],
+      "min_norm_erasure": {
+        "erased": true,
+        "erasure_per_component": [
+          2,
+          -2
+        ],
+        "min_norm_repr": [
+          0,
+          0
+        ],
+        "same_observation": true,
+        "true": [
+          2,
+          -2
+        ]
+      },
+      "modeled_span": "x-axis (s=(1,0))",
+      "out_of_span_actor": [
+        0,
+        1
+      ],
+      "out_of_span_caught": true,
+      "out_of_span_residual": [
+        0,
+        1.0
+      ]
+    },
+    "E2": {
+      "anchor_injective_property": true,
+      "anchor_separates_at_zero": true,
+      "example": {
+        "a": 1,
+        "anchor_equal": false,
+        "anchors": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "c": 2,
+        "quot_equal": true
+      },
+      "quotient_constant_at_zero": true,
+      "recombines_all": true
+    },
+    "core_checks": [
+      {
+        "check": "core division identity",
+        "detail": "",
+        "pass": true
+      },
+      {
+        "check": "core kappa distinguished",
+        "detail": "",
+        "pass": true
+      },
+      {
+        "check": "core typed dispatch shared",
+        "detail": "",
+        "pass": true
+      },
+      {
+        "check": "core typed dispatch independent",
+        "detail": "",
+        "pass": true
+      },
+      {
+        "check": "core four states",
+        "detail": "",
+        "pass": true
+      },
+      {
+        "check": "core collapse identity",
+        "detail": "",
+        "pass": true
+      },
+      {
+        "check": "core min-norm erasure",
+        "detail": "",
+        "pass": true
+      }
+    ],
+    "n_checks": 21,
+    "n_pass": 21
+  },
+  "use_cases": [
+    {
+      "exact_formula": "quot a 0 = quot c 0 = 0; anchor a 0 = (0,a); a = (a/b)*b + a%b",
+      "falsifier": "If the quotient is not constant at zero, or the anchor does not separate, or recombination fails, the retention schema is wrong.",
+      "id": "E2-retention-schema",
+      "result": "E2 schema: quotient_constant_at_zero=True, anchor_separates_at_zero=True, recombines_all=True",
+      "what_it_does": "Collapsed quotient is non-injective (collapses at zero); anchored pair is injective and recombines (q*b+r=a)."
+    },
+    {
+      "exact_formula": "kernel={(t,-t)}: obs=0; (1,0) obs=1\u22600; min-norm (0,0) erases (2,-2)",
+      "falsifier": "If an in-span actor is caught, an out-of-span actor is invisible, or min-norm does not erase, the boundary is wrong.",
+      "id": "E12-inspan-outofspan",
+      "result": "E12 demo: in_span_invisible=True, out_of_span_caught=True, min_norm erasure True",
+      "what_it_does": "An unmodeled actor in the observation's kernel is invisible (residual 0); out-of-span is caught (residual nonzero); min-norm erases the true null value."
+    },
+    {
+      "exact_formula": "KappaO(o,v) injective by (o,v); resolveO by origin",
+      "falsifier": "If \u03ba is not injective by (origin,value), or dispatch misfires by origin, E1 is wrong.",
+      "id": "E1-kappa-origin",
+      "result": "E1 schema: all dispatch/injectivity checks True",
+      "what_it_does": "\u03ba as an origin-indexed typed datum; injective by (origin,value); dispatch by origin (shared cancels / independent-intrinsic indeterminate / nonzero retains)."
+    }
+  ]
+}

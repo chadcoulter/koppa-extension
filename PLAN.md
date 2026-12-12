@@ -1,0 +1,54 @@
+# koppa-extension — plan
+
+## Goal
+
+Build the extension pieces on top of the pinned verified core, grouped
+**functionally** (`core/` = the verified foundation; `extensions/<name>/` = one
+survey experiment each), starting with the **cheap first moves**, and tightening
+the core math as we go.
+
+## Structure (functional, not experimental-number)
+
+```
+koppa_extension/
+├── core/                          # pinned verified foundation (the `core` line)
+│   ├── anchor.py  zeros.py  nonclosure.py  retention.py  __init__.py
+└── extensions/
+    ├── retention_schema/          # E2 — quotient non-injective vs anchor injective
+    ├── inspan/                    # E12 — in-span invisible / out-of-span caught / min-norm erasure
+    └── kappa_origin/              # E1 — κ as origin-indexed typed datum (start of full algebra)
+lean/                              # kernel-checked proofs per extension (core Lean only)
+verify/verify_all.py               # deterministic verifier: core sanity + all extension checks
+MEASURED.json                      # written by verify_all.py (8 keys)
+```
+
+Each extension folder has: `__init__.py` (functional group), implementation,
+a Lean proof (`lean/<NAME>_*.lean`), and its checks folded into
+`verify/verify_all.py`. Extensions **import** `koppa_extension.core` rather than
+re-implementing the pinned primitives.
+
+## Cheap first moves (done / next)
+
+1. **E2 retention schema** (done): quotient collapses at zero (non-injective);
+   anchored pair injective at zero; recombination `q*b+r=a`. Python + Lean, in the
+   8-key verifier.
+2. **E12 in-span/out-of-span** (done): kernel directions invisible, out-of-span
+   caught, min-norm erases the true null value. Python + Lean, in the verifier.
+3. **E1 κ origin** (done as scaffold): κ injective by (origin,value), dispatch by
+   origin. Next: the **full algebra** — order field, and the discrete↔continuous
+   anchor law.
+4. **E12 prototype seed** (next after E1): a concrete reflection + seed for the
+   in-span/unspan theorem (N5 C7 boundary) in Lean.
+5. Then more experiments from the survey landscape, each its own `extensions/<name>/`.
+
+## Verification ladder (per piece)
+
+- Python: deterministic checks, exact ints, exit 0; `verify/verify_all.py`.
+- Lean: `lean lean/<file>.lean` exit 0, no `sorry`/`axiom`.
+- MEASURED.json: 8 keys, deterministic, byte-identical re-run.
+
+## Falsifiers
+
+- Any verifier check failing → that piece is wrong.
+- Lean nonzero exit or `sorry`/`axiom` → that piece is not kernel-checked.
+- E1 is a scaffold: the order field and discrete↔continuous law are **not** claimed.
