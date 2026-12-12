@@ -27,7 +27,7 @@ a Lean proof (`lean/<NAME>_*.lean`), and its checks folded into
 `verify/verify_all.py`. Extensions **import** `koppa_extension.core` rather than
 re-implementing the pinned primitives.
 
-## Cheap first moves (done / next)
+## Cheap first moves (done)
 
 1. **E2 retention schema** (done): quotient collapses at zero (non-injective);
    anchored pair injective at zero; recombination `q*b+r=a`. Python + Lean, in the
@@ -42,12 +42,11 @@ re-implementing the pinned primitives.
    (`lean lean/E1_KappaOrigin.lean` exits 0, no sorry/axiom); the ordered FIELD
    is also implemented — determinate κ form ℚ under origin-aware +/-/x/÷
    (`lean lean/E1b_KappaField.lean` structural layer + Python ℚ axioms;
-   indeterminate origins propagate/outside the field). Next: item 4.
+   indeterminate origins propagate/outside the field).
 4. **E12 prototype seed** (done): a concrete reflection + seed for the
    in-span/unspan theorem (N5 C7 boundary) in Lean — `lean/E12b_PrototypeSeed.lean`
    (2x2 M=[[1,1],[1,1]] rank-1 reflection, witnesses (1,-1)/(2,-2)/(0,0)/(1,0),
    min-norm erasure kernel-checked) + a Python check.
-5. Then more experiments from the survey landscape, each its own `extensions/<name>/`.
 
 ## Verification ladder (per piece)
 
@@ -59,5 +58,12 @@ re-implementing the pinned primitives.
 
 - Any verifier check failing → that piece is wrong.
 - Lean nonzero exit or `sorry`/`axiom` → that piece is not kernel-checked.
-- E1's order + lattice are claimed and kernel-checked (no sorry/axiom); the full
-   ordered FIELD with origin-aware +/-/x is **not** claimed.
+- E1's order + lattice and ordered FIELD are claimed and verified (no sorry/axiom;
+  field via Lean structural layer `lean/E1b_KappaField.lean` + Python ℚ axioms);
+  indeterminate origins propagate/outside the field.
+
+## Open / later
+
+- More experiments from the survey landscape — each its own
+  `extensions/<name>/` with Python checks + a Lean proof. (Not started; this is
+  the one open plan item.)
