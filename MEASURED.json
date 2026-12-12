@@ -1,8 +1,8 @@
 {
   "application": "Extension work on the koppa core: \u03ba as an origin-indexed typed datum (E1), the retention theorem schema (E2), and the in-span/out-of-span identifiability boundary (E12).",
   "baseline": "The pinned verified core (koppa-math/kappa_core + lean/KappaCore.lean) that the extensions build on; and the collapsed/value-only or min-norm baselines the extension theorems contrast against.",
-  "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed \u03ba, injective by origin+value, dispatch by origin) are built and verified; E1's full algebra is implemented \u2014 a total order + lattice on \u03ba (order/lattice axioms) and the discrete\u2194continuous anchor law (anchor_split as the floor decomposition of the continuous v/d), Python-verified against the pinned core and the retention vectors. (Lean kernel-check of the order/lattice is done: `lean lean/E1_KappaOrigin.lean` exits 0 with no sorry/axiom \u2014 refl/antisymm/trans/total + comm/assoc/idem/absorb.) The full ordered FIELD is now implemented too: a \u211a-valued field on determinate \u03ba with origin-aware +/\u2212/\u00d7/\u00f7 and indeterminate propagation \u2014 Lean kernel-checks the \u03ba structural layer (`lean lean/E1b_KappaField.lean`: propagation/determinacy/origin-combination/value-faithfulness, no sorry/axiom) and Python verifies the \u211a field axioms + order compatibility; indeterminate origins propagate and are outside the field (field axioms blocked for indeterminate operands by construction). Next lift: the E12 prototype seed (N5 C7 boundary) per PLAN.",
-  "demo_path": "python3 verify/verify_all.py  (exit 0, deterministic, writes MEASURED.json). Lean: lean lean/E2_RetentionSchema.lean, lean/E12_InSpan.lean, lean/E1_KappaOrigin.lean, lean/E1b_KappaField.lean (exit 0, no sorry/axiom).",
+  "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed \u03ba, injective by origin+value, dispatch by origin) are built and verified; E1's full algebra is implemented \u2014 a total order + lattice on \u03ba (order/lattice axioms) and the discrete\u2194continuous anchor law (anchor_split as the floor decomposition of the continuous v/d), Python-verified against the pinned core and the retention vectors. (Lean kernel-check of the order/lattice is done: `lean lean/E1_KappaOrigin.lean` exits 0 with no sorry/axiom \u2014 refl/antisymm/trans/total + comm/assoc/idem/absorb.) The full ordered FIELD is now implemented too: a \u211a-valued field on determinate \u03ba with origin-aware +/\u2212/\u00d7/\u00f7 and indeterminate propagation \u2014 Lean kernel-checks the \u03ba structural layer (`lean lean/E1b_KappaField.lean`: propagation/determinacy/origin-combination/value-faithfulness, no sorry/axiom) and Python verifies the \u211a field axioms + order compatibility; indeterminate origins propagate and are outside the field (field axioms blocked for indeterminate operands by construction). The E12 prototype seed (N5 C7 boundary) is done \u2014 `lean/E12b_PrototypeSeed.lean` (kernel-checked) + a Python check. Next: more experiments (item 5).",
+  "demo_path": "python3 verify/verify_all.py  (exit 0, deterministic, writes MEASURED.json). Lean: lean lean/E2_RetentionSchema.lean, lean/E12_InSpan.lean, lean/E1_KappaOrigin.lean, lean/E1b_KappaField.lean, lean/E12b_PrototypeSeed.lean (exit 0, no sorry/axiom).",
   "end_user": "A koppa extension developer / researcher building on the verified core, adding origin-indexed \u03ba, retention schemas, and identifiability theorems.",
   "falsifier": "Any check above failing, a Lean file exiting nonzero or containing sorry/axiom, or a non-byte-identical re-run, falsifies the corresponding piece. E1's order + anchor law are claimed as implemented and verified (order/lattice axioms, anchor law over the retention cases and seeded rationals), and the ordered FIELD is claimed and verified \u2014 determinate \u03ba form \u211a (field axioms + order compatibility via Lean structural layer + Python); indeterminate origins propagate and are outside the field (field axioms blocked for indeterminate operands by construction). Any check failing, a Lean file exiting nonzero or with sorry/axiom, or a non-byte-identical re-run falsifies the corresponding piece.",
   "measured": {
@@ -102,7 +102,16 @@
       "out_of_span_residual": [
         0,
         1.0
-      ]
+      ],
+      "prototype_seed": {
+        "matrix": "[[1,1],[1,1]] (collinear, rank 1)",
+        "n5c7_erased": true,
+        "n5c7_out_nonzero": true,
+        "n5c7_same_observation": true,
+        "n5c7_zero_observation": true,
+        "null_invisible": true,
+        "out_caught": true
+      }
     },
     "E2": {
       "anchor_injective_property": true,
@@ -163,8 +172,8 @@
         "pass": true
       }
     ],
-    "n_checks": 28,
-    "n_pass": 28
+    "n_checks": 29,
+    "n_pass": 29
   },
   "use_cases": [
     {
@@ -176,10 +185,10 @@
     },
     {
       "exact_formula": "kernel={(t,-t)}: obs=0; (1,0) obs=1\u22600; min-norm (0,0) erases (2,-2)",
-      "falsifier": "If an in-span actor is caught, an out-of-span actor is invisible, or min-norm does not erase, the boundary is wrong.",
+      "falsifier": "If an in-span actor is caught, an out-of-span actor is invisible, min-norm does not erase, or a prototype-seed N5 C7 fact fails, the boundary is wrong.",
       "id": "E12-inspan-outofspan",
-      "result": "E12 demo: in_span_invisible=True, out_of_span_caught=True, min_norm erasure True",
-      "what_it_does": "An unmodeled actor in the observation's kernel is invisible (residual 0); out-of-span is caught (residual nonzero); min-norm erases the true null value."
+      "result": "E12 demo: in_span_invisible=True, out_of_span_caught=True, min_norm erasure True; prototype_seed True (N5 C7 2x2 reflection)",
+      "what_it_does": "An unmodeled actor in the observation's kernel is invisible (residual 0); out-of-span is caught (residual nonzero); min-norm erases the true null value. Prototype seed (N5 C7): concrete 2x2 M=[[1,1],[1,1]] rank-1 reflection with witnesses (1,-1)/(2,-2)/(0,0)/(1,0), kernel-checked in lean/E12b_PrototypeSeed.lean"
     },
     {
       "exact_formula": "KappaO(o,v) injective by (o,v); resolveO by origin",

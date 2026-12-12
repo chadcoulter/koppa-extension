@@ -43,6 +43,28 @@ def min_norm_erasure():
     }
 
 
+def prototype_seed():
+    """Concrete 2x2 reflection of the in-span/unspan theorem at the N5 C7 boundary.
+
+    M = [[1,1],[1,1]] (rows collinear, rank 1 / bracket boundary). applyM(v) = (v0+v1, v0+v1).
+    Seed witnesses: wNull=(1,-1) (kernel/in-span), wTrue=(2,-2) (true null, N5 C7),
+    wMin=(0,0) (min-norm), wOut=(1,0) (out of span).
+    Mirrors lean/E12b_PrototypeSeed.lean.
+    """
+    def applyM(v):
+        return (v[0] + v[1], v[0] + v[1])
+    wNull, wTrue, wMin, wOut = (1, -1), (2, -2), (0, 0), (1, 0)
+    return {
+        "matrix": "[[1,1],[1,1]] (collinear, rank 1)",
+        "null_invisible": applyM(wNull) == (0, 0),
+        "out_caught": applyM(wOut) != (0, 0),
+        "n5c7_same_observation": applyM(wTrue) == applyM(wMin),
+        "n5c7_erased": wTrue != wMin,
+        "n5c7_zero_observation": (wTrue[0] + wTrue[1]) == 0 and (wMin[0] + wMin[1]) == 0,
+        "n5c7_out_nonzero": (wOut[0] + wOut[1]) != 0,
+    }
+
+
 def demo():
     s = (1, 0)
     w_in = (1, 0)      # collinear with the modeled regressor -> absorbed, invisible
@@ -56,4 +78,5 @@ def demo():
         "out_of_span_residual": project_out_span(w_out, s),
         "out_of_span_caught": out_of_span_caught(w_out, s),
         "min_norm_erasure": min_norm_erasure(),
+        "prototype_seed": prototype_seed(),
     }

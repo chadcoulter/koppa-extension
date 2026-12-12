@@ -43,8 +43,10 @@ re-implementing the pinned primitives.
    is also implemented — determinate κ form ℚ under origin-aware +/-/x/÷
    (`lean lean/E1b_KappaField.lean` structural layer + Python ℚ axioms;
    indeterminate origins propagate/outside the field). Next: item 4.
-4. **E12 prototype seed** (next after E1): a concrete reflection + seed for the
-   in-span/unspan theorem (N5 C7 boundary) in Lean.
+4. **E12 prototype seed** (done): a concrete reflection + seed for the
+   in-span/unspan theorem (N5 C7 boundary) in Lean — `lean/E12b_PrototypeSeed.lean`
+   (2x2 M=[[1,1],[1,1]] rank-1 reflection, witnesses (1,-1)/(2,-2)/(0,0)/(1,0),
+   min-norm erasure kernel-checked) + a Python check.
 5. Then more experiments from the survey landscape, each its own `extensions/<name>/`.
 
 ## Verification ladder (per piece)

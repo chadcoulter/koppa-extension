@@ -23,7 +23,7 @@ Current extensions (each starts cheap, then tightens):
 | extension | folder | what it is | Lean |
 |---|---|---|---|
 | E2 retention schema | `extensions/retention_schema/` | collapsed quotient non-injective at zero; anchored pair injective; recombination `q*b+r=a` | `lean/E2_RetentionSchema.lean` |
-| E12 in-span / out-of-span | `extensions/inspan/` | unmodeled actor in the kernel is invisible, out-of-span caught, min-norm erasure | `lean/E12_InSpan.lean` |
+| E12 in-span / out-of-span | `extensions/inspan/` | unmodeled actor in the kernel is invisible, out-of-span caught, min-norm erasure; prototype seed (N5 C7 2x2 reflection) | `lean/E12_InSpan.lean` + `lean/E12b_PrototypeSeed.lean` (prototype seed, kernel-checked) |
 | E1 κ origin | `extensions/kappa_origin/` | κ as an origin-indexed typed datum; injective by (origin,value); dispatch by origin. **Full algebra:** total order + lattice on κ, the discrete↔continuous anchor law (anchor_split = floor decomposition of continuous v/d), and an ordered FIELD — determinate κ form ℚ under origin-aware +/−/×/÷ (indeterminate origins propagate) — Python-verified | `lean/E1_KappaOrigin.lean` (order+lattice kernel-checked) and `lean/E1b_KappaField.lean` (field structural layer kernel-checked) |
 
 E1's order + lattice are kernel-checked in Lean and the anchor law is
@@ -31,7 +31,7 @@ Python-verified. The ordered FIELD is implemented: determinate κ form ℚ under
 origin-aware +/−/×/÷ (field axioms + value-order compatible), with indeterminate
 origins propagating and staying outside the field — Lean kernel-checks the κ
 structural layer (`E1b_KappaField.lean`) and Python verifies the ℚ axioms.
-Next: the E12 prototype seed (N5 C7 boundary).
+The E12 prototype seed (N5 C7 boundary) is done — `lean/E12b_PrototypeSeed.lean` (kernel-checked) + a Python check. Next: more experiments from the survey landscape (item 5).
 
 ## Layout
 
@@ -57,6 +57,7 @@ python3 verify/verify_all.py
 # Lean proofs (kernel-checked, core Lean only — no Mathlib)
 lean lean/E2_RetentionSchema.lean
 lean lean/E12_InSpan.lean
+lean lean/E12b_PrototypeSeed.lean
 lean lean/E1_KappaOrigin.lean
 lean lean/E1b_KappaField.lean
 ```
@@ -68,7 +69,7 @@ not compile, or a `sorry`/`axiom` in the extension Lean falsifies that piece.
 ## Status
 
 - E2 retention schema — **verified** (Python + Lean).
-- E12 in-span/out-of-span — **verified** (Python + Lean).
+- E12 in-span/out-of-span — **verified** (Python + Lean), including the prototype seed (N5 C7 2x2 reflection, `E12b_PrototypeSeed.lean`).
 - E1 κ origin — scaffold verified (Python + Lean); **full algebra now implemented
   and Python-verified (24/24):** a total order + lattice on κ (order/lattice
   axioms) and the discrete↔continuous anchor law (anchor_split is the floor
@@ -79,7 +80,7 @@ not compile, or a `sorry`/`axiom` in the extension Lean falsifies that piece.
   implemented too — determinate κ form ℚ under origin-aware +/−/×/÷
   (`lean lean/E1b_KappaField.lean` kernel-checks the structural layer,
   Python verifies the ℚ field axioms + order compatibility), indeterminate
-  origins propagating and outside the field. Next: the E12 prototype seed.
+  origins propagating and outside the field. (E12 prototype seed — N5 C7 boundary — is done; next: more experiments, item 5.)
 
 See `PLAN.md` for the structure and the ladder, and `Verify.md` for the exact
 verification commands and the falsifier for each piece.
