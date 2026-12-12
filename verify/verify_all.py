@@ -69,6 +69,9 @@ def main():
     checks.append(_check("E1 independent indeterminate", e1["independent_indeterminate"]))
     checks.append(_check("E1 intrinsic indeterminate", e1["intrinsic_indeterminate"]))
     checks.append(_check("E1 nonzero retains", e1["nonzero_retains"]))
+    checks.append(_check("E1 total order on kappa (refl/antisymm/trans/total)", e1["order_total_axioms"]))
+    checks.append(_check("E1 lattice on kappa (meet/join laws)", e1["lattice_axioms"]))
+    checks.append(_check("E1 discrete<->continuous anchor law (floor decomposition)", e1["anchor_law_holds"]))
 
     for c in checks:
         print(f"  {'PASS' if c['pass'] else 'FAIL'}  {c['check']}")
@@ -90,17 +93,17 @@ def main():
              "result": "E12 demo: in_span_invisible=True, out_of_span_caught=True, min_norm erasure True",
              "falsifier": "If an in-span actor is caught, an out-of-span actor is invisible, or min-norm does not erase, the boundary is wrong."},
             {"id": "E1-kappa-origin",
-             "what_it_does": "κ as an origin-indexed typed datum; injective by (origin,value); dispatch by origin (shared cancels / independent-intrinsic indeterminate / nonzero retains).",
+             "what_it_does": "κ as an origin-indexed typed datum; injective by (origin,value); dispatch by origin (shared cancels / independent-intrinsic indeterminate / nonzero retains). Full algebra: a total order + lattice on κ (order/lattice axioms), and the discrete↔continuous anchor law (anchor_split is the floor decomposition of the continuous v/d: q=floor, r=v-qd in [0,d), kappa_floor=r, kappa_ceil=r-d, tie iff 2r=d, v=q*d+r).",
              "exact_formula": "KappaO(o,v) injective by (o,v); resolveO by origin",
-             "result": "E1 schema: all dispatch/injectivity checks True",
+             "result": "E1 schema: dispatch/injectivity True; order_total_axioms True; lattice_axioms True; anchor_law_holds True over %d cases (retention + fixed + seeded randoms)" % e1["anchor_law_cases"],
              "falsifier": "If κ is not injective by (origin,value), or dispatch misfires by origin, E1 is wrong."},
         ],
         "baseline": "The pinned verified core (koppa-math/kappa_core + lean/KappaCore.lean) that the extensions build on; and the collapsed/value-only or min-norm baselines the extension theorems contrast against.",
         "measured": {"core_checks": core_checks(), "E2": e2, "E12": e12, "E1": e1,
                      "n_checks": len(checks), "n_pass": npass},
         "demo_path": "python3 verify/verify_all.py  (exit 0, deterministic, writes MEASURED.json). Lean: lean lean/E2_RetentionSchema.lean, lean/E12_InSpan.lean, lean/E1_KappaOrigin.lean (exit 0, no sorry/axiom).",
-        "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed κ, injective by origin+value, dispatch by origin) are built and verified; E1 is the start of the full κ algebra (order field and discrete↔continuous anchor law are next).",
-        "falsifier": "Any check above failing, a Lean file exiting nonzero or containing sorry/axiom, or a non-byte-identical re-run, falsifies the corresponding piece. E1 in particular is a scaffold: the order field and discrete↔continuous law are not yet claimed.",
+        "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed κ, injective by origin+value, dispatch by origin) are built and verified; E1's full algebra is implemented — a total order + lattice on κ (order/lattice axioms) and the discrete↔continuous anchor law (anchor_split as the floor decomposition of the continuous v/d), Python-verified against the pinned core and the retention vectors. (Lean kernel-check of the order/lattice is done: `lean lean/E1_KappaOrigin.lean` exits 0 with no sorry/axiom — refl/antisymm/trans/total + comm/assoc/idem/absorb.) A full ordered FIELD with origin-aware +/-/x remains the next lift.",
+        "falsifier": "Any check above failing, a Lean file exiting nonzero or containing sorry/axiom, or a non-byte-identical re-run, falsifies the corresponding piece. E1's order + anchor law are claimed as implemented and verified (order/lattice axioms, anchor law over the retention cases and seeded rationals); a full ordered FIELD with origin-aware +/-/x is not claimed. Any check failing, a Lean file exiting nonzero or with sorry/axiom, or a non-byte-identical re-run falsifies the corresponding piece.",
     }
     out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "MEASURED.json")
     with open(out_path, "w", encoding="utf-8") as f:

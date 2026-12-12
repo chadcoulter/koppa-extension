@@ -24,10 +24,11 @@ Current extensions (each starts cheap, then tightens):
 |---|---|---|---|
 | E2 retention schema | `extensions/retention_schema/` | collapsed quotient non-injective at zero; anchored pair injective; recombination `q*b+r=a` | `lean/E2_RetentionSchema.lean` |
 | E12 in-span / out-of-span | `extensions/inspan/` | unmodeled actor in the kernel is invisible, out-of-span caught, min-norm erasure | `lean/E12_InSpan.lean` |
-| E1 κ origin | `extensions/kappa_origin/` | κ as an origin-indexed typed datum; injective by (origin,value); dispatch by origin | `lean/E1_KappaOrigin.lean` (start of full algebra) |
+| E1 κ origin | `extensions/kappa_origin/` | κ as an origin-indexed typed datum; injective by (origin,value); dispatch by origin. **Full algebra:** total order + lattice on κ, and the discrete↔continuous anchor law (anchor_split = floor decomposition of continuous v/d) — implemented + Python-verified | `lean/E1_KappaOrigin.lean` (kernel-checked: order + lattice, no sorry/axiom) |
 
-E1 is the **start** of the full κ algebra: the order field and the
-discrete↔continuous anchor law are the next extension, not yet claimed.
+E1's order + lattice are kernel-checked in Lean and the anchor law is
+Python-verified; the full ordered κ field (origin-aware +/-/x) is the next
+extension, not yet claimed.
 
 ## Layout
 
@@ -64,8 +65,14 @@ not compile, or a `sorry`/`axiom` in the extension Lean falsifies that piece.
 
 - E2 retention schema — **verified** (Python + Lean).
 - E12 in-span/out-of-span — **verified** (Python + Lean).
-- E1 κ origin — **verified as a scaffold** (Python + Lean); the full algebra
-  (order field, discrete↔continuous law) is next.
+- E1 κ origin — scaffold verified (Python + Lean); **full algebra now implemented
+  and Python-verified (24/24):** a total order + lattice on κ (order/lattice
+  axioms) and the discrete↔continuous anchor law (anchor_split is the floor
+  decomposition of the continuous v/d, over the retention cases + seeded
+  rationals). Lean kernel-check of the order/lattice is done
+  (`lean lean/E1_KappaOrigin.lean` exits 0 with no sorry/axiom:
+  refl/antisymm/trans/total + comm/assoc/idem/absorb); a full ordered FIELD
+  with origin-aware +/-/x is the next lift.
 
 See `PLAN.md` for the structure and the ladder, and `Verify.md` for the exact
 verification commands and the falsifier for each piece.

@@ -1,18 +1,30 @@
 {
   "application": "Extension work on the koppa core: \u03ba as an origin-indexed typed datum (E1), the retention theorem schema (E2), and the in-span/out-of-span identifiability boundary (E12).",
   "baseline": "The pinned verified core (koppa-math/kappa_core + lean/KappaCore.lean) that the extensions build on; and the collapsed/value-only or min-norm baselines the extension theorems contrast against.",
-  "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed \u03ba, injective by origin+value, dispatch by origin) are built and verified; E1 is the start of the full \u03ba algebra (order field and discrete\u2194continuous anchor law are next).",
+  "bottom_line": "The extension project is structured functionally (core/ = pinned verified foundation; extensions/ grouped by E1/E2/E12). E2 (retention schema), E12 (in-span invisible / out-of-span caught / min-norm erasure), and E1 (origin-indexed \u03ba, injective by origin+value, dispatch by origin) are built and verified; E1's full algebra is implemented \u2014 a total order + lattice on \u03ba (order/lattice axioms) and the discrete\u2194continuous anchor law (anchor_split as the floor decomposition of the continuous v/d), Python-verified against the pinned core and the retention vectors. (Lean kernel-check of the order/lattice is done: `lean lean/E1_KappaOrigin.lean` exits 0 with no sorry/axiom \u2014 refl/antisymm/trans/total + comm/assoc/idem/absorb.) A full ordered FIELD with origin-aware +/-/x remains the next lift.",
   "demo_path": "python3 verify/verify_all.py  (exit 0, deterministic, writes MEASURED.json). Lean: lean lean/E2_RetentionSchema.lean, lean/E12_InSpan.lean, lean/E1_KappaOrigin.lean (exit 0, no sorry/axiom).",
   "end_user": "A koppa extension developer / researcher building on the verified core, adding origin-indexed \u03ba, retention schemas, and identifiability theorems.",
-  "falsifier": "Any check above failing, a Lean file exiting nonzero or containing sorry/axiom, or a non-byte-identical re-run, falsifies the corresponding piece. E1 in particular is a scaffold: the order field and discrete\u2194continuous law are not yet claimed.",
+  "falsifier": "Any check above failing, a Lean file exiting nonzero or containing sorry/axiom, or a non-byte-identical re-run, falsifies the corresponding piece. E1's order + anchor law are claimed as implemented and verified (order/lattice axioms, anchor law over the retention cases and seeded rationals); a full ordered FIELD with origin-aware +/-/x is not claimed. Any check failing, a Lean file exiting nonzero or with sorry/axiom, or a non-byte-identical re-run falsifies the corresponding piece.",
   "measured": {
     "E1": {
+      "anchor_law_cases": 317,
+      "anchor_law_failures": 0,
+      "anchor_law_holds": true,
       "different_origin_same_value_distinguishable": true,
       "independent_indeterminate": true,
       "injective_by_origin_value": true,
       "intrinsic_indeterminate": true,
-      "next": "order field + discrete\u2194continuous anchor law (not yet built)",
+      "lattice_axioms": true,
+      "next": "full ordered FIELD with origin-aware +/-/x (needs defining origin-aware arithmetic); not yet claimed",
       "nonzero_retains": true,
+      "order_axioms_detail": {
+        "antisymmetric": true,
+        "holds": true,
+        "reflexive": true,
+        "total": true,
+        "transitive": true
+      },
+      "order_total_axioms": true,
       "shared_cancels": true
     },
     "E12": {
@@ -111,8 +123,8 @@
         "pass": true
       }
     ],
-    "n_checks": 21,
-    "n_pass": 21
+    "n_checks": 24,
+    "n_pass": 24
   },
   "use_cases": [
     {
@@ -133,8 +145,8 @@
       "exact_formula": "KappaO(o,v) injective by (o,v); resolveO by origin",
       "falsifier": "If \u03ba is not injective by (origin,value), or dispatch misfires by origin, E1 is wrong.",
       "id": "E1-kappa-origin",
-      "result": "E1 schema: all dispatch/injectivity checks True",
-      "what_it_does": "\u03ba as an origin-indexed typed datum; injective by (origin,value); dispatch by origin (shared cancels / independent-intrinsic indeterminate / nonzero retains)."
+      "result": "E1 schema: dispatch/injectivity True; order_total_axioms True; lattice_axioms True; anchor_law_holds True over 317 cases (retention + fixed + seeded randoms)",
+      "what_it_does": "\u03ba as an origin-indexed typed datum; injective by (origin,value); dispatch by origin (shared cancels / independent-intrinsic indeterminate / nonzero retains). Full algebra: a total order + lattice on \u03ba (order/lattice axioms), and the discrete\u2194continuous anchor law (anchor_split is the floor decomposition of the continuous v/d: q=floor, r=v-qd in [0,d), kappa_floor=r, kappa_ceil=r-d, tie iff 2r=d, v=q*d+r)."
     }
   ]
 }

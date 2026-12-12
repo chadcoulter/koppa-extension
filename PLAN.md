@@ -34,9 +34,13 @@ re-implementing the pinned primitives.
    8-key verifier.
 2. **E12 in-span/out-of-span** (done): kernel directions invisible, out-of-span
    caught, min-norm erases the true null value. Python + Lean, in the verifier.
-3. **E1 κ origin** (done as scaffold): κ injective by (origin,value), dispatch by
-   origin. Next: the **full algebra** — order field, and the discrete↔continuous
-   anchor law.
+3. **E1 κ origin** (done as scaffold; **full algebra implemented + Python-verified**):
+   κ injective by (origin,value), dispatch by origin. Full algebra: a total order
+   + lattice on κ (order/lattice axioms) and the discrete↔continuous anchor law
+   (anchor_split is the floor decomposition of the continuous v/d) — checked in
+   verify_all.py (24/24). Lean kernel-check of the order/lattice is done
+   (`lean lean/E1_KappaOrigin.lean` exits 0, no sorry/axiom); a full ordered
+   FIELD with origin-aware +/-/x is next.
 4. **E12 prototype seed** (next after E1): a concrete reflection + seed for the
    in-span/unspan theorem (N5 C7 boundary) in Lean.
 5. Then more experiments from the survey landscape, each its own `extensions/<name>/`.
@@ -51,4 +55,5 @@ re-implementing the pinned primitives.
 
 - Any verifier check failing → that piece is wrong.
 - Lean nonzero exit or `sorry`/`axiom` → that piece is not kernel-checked.
-- E1 is a scaffold: the order field and discrete↔continuous law are **not** claimed.
+- E1's order + lattice are claimed and kernel-checked (no sorry/axiom); the full
+   ordered FIELD with origin-aware +/-/x is **not** claimed.
