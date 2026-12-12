@@ -39,8 +39,10 @@ re-implementing the pinned primitives.
    + lattice on κ (order/lattice axioms) and the discrete↔continuous anchor law
    (anchor_split is the floor decomposition of the continuous v/d) — checked in
    verify_all.py (24/24). Lean kernel-check of the order/lattice is done
-   (`lean lean/E1_KappaOrigin.lean` exits 0, no sorry/axiom); a full ordered
-   FIELD with origin-aware +/-/x is next.
+   (`lean lean/E1_KappaOrigin.lean` exits 0, no sorry/axiom); the ordered FIELD
+   is also implemented — determinate κ form ℚ under origin-aware +/-/x/÷
+   (`lean lean/E1b_KappaField.lean` structural layer + Python ℚ axioms;
+   indeterminate origins propagate/outside the field). Next: item 4.
 4. **E12 prototype seed** (next after E1): a concrete reflection + seed for the
    in-span/unspan theorem (N5 C7 boundary) in Lean.
 5. Then more experiments from the survey landscape, each its own `extensions/<name>/`.
