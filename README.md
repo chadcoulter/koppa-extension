@@ -31,7 +31,7 @@ Python-verified. The ordered FIELD is implemented: determinate κ form ℚ under
 origin-aware +/−/×/÷ (field axioms + value-order compatible), with indeterminate
 origins propagating and staying outside the field — Lean kernel-checks the κ
 structural layer (`E1b_KappaField.lean`) and Python verifies the ℚ axioms.
-The E12 prototype seed (N5 C7 boundary) is done — `lean/E12b_PrototypeSeed.lean` (kernel-checked) + a Python check. Next: more experiments from the survey landscape (item 5).
+The E12 prototype seed (N5 C7 boundary) is done — `lean/E12b_PrototypeSeed.lean` (kernel-checked) + a Python check. Next: the rest of the panel-identified list (math E1–E12 + applied E1–E8) is in `../koppa-math/RESEARCH_PLAN.md`; only the cheap first moves above are built here.
 
 ## Layout
 
@@ -80,7 +80,7 @@ not compile, or a `sorry`/`axiom` in the extension Lean falsifies that piece.
   implemented too — determinate κ form ℚ under origin-aware +/−/×/÷
   (`lean lean/E1b_KappaField.lean` kernel-checks the structural layer,
   Python verifies the ℚ field axioms + order compatibility), indeterminate
-  origins propagating and outside the field. (E12 prototype seed — N5 C7 boundary — is done; next: more experiments, item 5.)
+  origins propagating and outside the field. (E12 prototype seed — N5 C7 boundary — is done; next: the rest of the panel-identified list, in `../koppa-math/RESEARCH_PLAN.md`.)
 
 See `PLAN.md` for the structure and the ladder, and `Verify.md` for the exact
 verification commands and the falsifier for each piece.
